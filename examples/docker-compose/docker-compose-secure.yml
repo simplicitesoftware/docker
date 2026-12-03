@@ -42,6 +42,7 @@ services:
       SYSPARAM_USE_API: "<yes|no>"
       SYSPARAM_USE_API_TESTER: "<yes|no>"
       SYSPARAM_USE_IO: "<yes|no>"
+      SYSPARAM_USE_IO_TESTER: "<yes|no>"
       SYSPARAM_USE_GIT: "<yes|no>"
       SYSPARAM_USE_MAVEN: "<yes|no>"
       # Add custom additional HTTP headers
