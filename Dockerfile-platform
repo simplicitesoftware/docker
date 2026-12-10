@@ -30,8 +30,12 @@ LABEL org.label-schema.name="simplicite-platform-$version" \
 # Add the webapp
 ADD --chown=simplicite:simplicite $template/app /usr/local/tomcat/webapps/ROOT
 # Pre-create potentially mountable workdirs to avoid ownership issues on volumes
-RUN cd webapps/ROOT/WEB-INF && \
+RUN chmod -R -w . && \
+    mkdir work logs temp && \
+    chmod u+wX work logs temp && \
+    cd webapps/ROOT/WEB-INF && \
     mkdir git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && \
-    chown simplicite:simplicite src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && \
+    chown -R simplicite:simplicite src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && \
+    chmod -R u+wX src bin build cache jar log maven recyclebin tmp dbdoc && \
     rm -f jetty-env.xml && \
     if [ "$version" = "6" -o "$version" = "7" ]; then rm -f /usr/local/tomcat/lib/simplicite-valves-*.jar; fi
