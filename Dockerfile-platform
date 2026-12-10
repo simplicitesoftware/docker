@@ -30,10 +30,11 @@ LABEL org.label-schema.name="simplicite-platform-$version" \
 ADD --chown=simplicite:simplicite $template/app /usr/local/tomcat/webapps/ROOT
 
 RUN chmod -R ugo-w . && \
-    chmod u+wX work/Catalina conf/Catalina logs temp && \
+    chmod u+wX work/Catalina conf/Catalina logs temp webapps/ROOT/WEB-INF && \
     cd webapps/ROOT/WEB-INF && \
     mkdir git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && \
     chown -R simplicite:simplicite src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && \
     chmod -R u+wX git src bin build cache jar log maven recyclebin tmp db dbdoc && \
+    chmod u-w . && \
     rm -f jetty-env.xml && \
     if [ "$version" = "6" -o "$version" = "7" ]; then rm -f /usr/local/tomcat/lib/simplicite-valves-*.jar; fi
