@@ -47,7 +47,7 @@ HEALTHCHECK --interval=10s --timeout=1s --start-period=300s CMD java -cp /opt/ja
 ENV JAVA_HOME=/opt/java/openjdk
 ENV PATH "${JAVA_HOME}/bin:${PATH}"
 COPY --from=java-jdk-jre /javaruntime $JAVA_HOME
-#COPY --from=java-jdk-jre /usr/lib/jvm/java-17-openjdk $JAVA_HOME
+#COPY --from=java-jdk-jre /usr/lib/jvm/java-25-openjdk $JAVA_HOME
 
 # https://pythonspeed.com/articles/root-capabilities-docker-security/
 USER simplicite
