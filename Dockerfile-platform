@@ -30,12 +30,10 @@ LABEL org.label-schema.name="simplicite-platform-$version" \
 ADD --chown=simplicite:simplicite $template/app /usr/local/tomcat/webapps/ROOT
 
 RUN rm -f jetty-env.xml && \
-    if [ "$version" = "6" -o "$version" = "7" ]; then chmod u+w lib && rm -f lib/simplicite-valves-*.jar && chmod u-w lib; fi && \
-    chmod -R ugo-w . && \
-    chmod u+wX work/Catalina conf/Catalina logs temp webapps/ROOT/WEB-INF && \
+    if [ "$version" = "6" -o "$version" = "7" ]; then rm -f lib/simplicite-valves-*.jar; fi && \
+    if [ "$version" = "7" -a "$tag" != "devel" ]; then chmod -R ugo-w . && chmod u+wX work/Catalina conf/Catalina logs temp webapps/ROOT/WEB-INF; fi && \
     cd webapps/ROOT/WEB-INF && \
-    chmod -R u+rwX db dbdoc && \
+    if [ "$version" = "7" -a "$tag" != "devel" ]; then chmod -R u+rwX db dbdoc; fi && \
     mkdir -p git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && \
     chown -R simplicite:simplicite . && \
-    chmod -R u+wX git src bin build cache jar log maven recyclebin tmp && \
-    chmod u-w .
+    if [ "$version" = "7" -a "$tag" != "devel" ]; then chmod -R u+wX git src bin build cache jar log maven recyclebin tmp && chmod u-w .; fi
