@@ -39,6 +39,7 @@ DOCKERFILE_DEFAULT=Dockerfile-platform
 DOCKERFILE=$DOCKERFILE_DEFAULT
 
 SERVER=tomcat
+DEVEL=false
 
 if [ "$1" = "3.0" ]
 then
@@ -87,7 +88,8 @@ then
 	VERSION=5
 	# Release branch
 	BRANCH=release
-	TAGS=devel
+	TAGS=almalinux9-devel
+	DEVEL=true
 	PFTAG=$1
 elif [ "$1" = "5-preview" ]
 then
@@ -129,7 +131,8 @@ elif [ "$1" = "6-devel" ]
 then
 	VERSION=6
 	BRANCH=6.3
-	TAGS=devel
+	TAGS=almalinux9-devel
+	DEVEL=true
 	PFTAG=$1
 	DOCKERFILE=${DOCKERFILE_DEFAULT}-tmp-$$
 	sed 's/^# HEALTHCHECK/HEALTHCHECK/' $DOCKERFILE_DEFAULT > $DOCKERFILE
@@ -168,6 +171,7 @@ then
 	VERSION=7
 	BRANCH=7.0
 	TAGS=almalinux10-devel-tomcat11
+	DEVEL=true
 	PFTAG=$1
 	DOCKERFILE=${DOCKERFILE_DEFAULT}-tmp-$$
 	sed 's/^# HEALTHCHECK/HEALTHCHECK/' $DOCKERFILE_DEFAULT > $DOCKERFILE
@@ -265,7 +269,7 @@ do
 	DESTPATH="tomcat"
 	[ $TAG = "jetty" ] && DESTPATH="jetty/default"
 	[ $DEL = 1 ] && docker rmi $PFIMG:$PFTAG$EXT > /dev/null 2>&1
-	docker build $NOCACHE --network host -f $DOCKERFILE --build-arg date=$DATE --build-arg tag=$TAG --build-arg version=$VERSION --build-arg patchlevel=$PATCHLEVEL --build-arg revision=$REVISION --build-arg commitid=$COMMITID --build-arg template=$TEMPLATE --build-arg destpath=$DESTPATH -t $PFIMG:$PFTAG$EXT .
+	docker build $NOCACHE --network host -f $DOCKERFILE --build-arg date=$DATE --build-arg tag=$TAG --build-arg devel=$DEVEL --build-arg version=$VERSION --build-arg patchlevel=$PATCHLEVEL --build-arg revision=$REVISION --build-arg commitid=$COMMITID --build-arg template=$TEMPLATE --build-arg destpath=$DESTPATH -t $PFIMG:$PFTAG$EXT .
 	echo "Done"
 done
 
