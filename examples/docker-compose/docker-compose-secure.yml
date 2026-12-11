@@ -31,22 +31,28 @@ services:
       # Limit number of connections (ex: 5000)
       #TOMCAT_MAXCONNECTIONS: 5000
       # Define the password hashing algorithm (and optional salting)
-      SYSPARAM_HASH_PASSWORD: "<MD5|SHA-1|SHA-256|SHA-512>:<HEX|BASE64>"
-      SYSPARAM_SALT_PASSWORD: "<yes|no>"
+      SIMPLICITE_SYSPARAM_HASH_PASSWORD: "<MD5|SHA-1|SHA-256|SHA-512>:<HEX|BASE64>"
+      SIMPLICITE_SYSPARAM_SALT_PASSWORD: "<yes|no>"
       # Define the scope of the user tokens
-      SYSPARAM_USE_USERTOKENS: "<all|api|ui>"
+      SIMPLICITE_SYSPARAM_USE_USERTOKENS: "<all|api|ui>"
       # Enable/disable change user capability
-      SYSPARAM_USE_CHANGE_USER: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_CHANGE_USER: "<yes|no>"
       # Enable/disable the optional endpoints by forcing corresponding system parameters
-      SYSPARAM_USE_HEALTH: "<yes|no>"
-      SYSPARAM_USE_API: "<yes|no>"
-      SYSPARAM_USE_API_TESTER: "<yes|no>"
-      SYSPARAM_USE_IO: "<yes|no>"
-      SYSPARAM_USE_IO_TESTER: "<yes|no>"
-      SYSPARAM_USE_GIT: "<yes|no>"
-      SYSPARAM_USE_MAVEN: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_HEALTH: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_API: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_API_TESTER: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_IO: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_IO_TESTER: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_GIT: "<yes|no>"
+      SIMPLICITE_SYSPARAM_USE_MAVEN: "<yes|no>"
+      # Prevent users from using the I/O endpoint (if enabled), this system parameter can be overridden per user
+      SIMPLICITE_SYSPARAM_IO_USER: "no"
+      # Disable raw services if not used
+      #SIMPLICITE_SYSPARAM_USE_RAW_SERVICES: "no"
+      # Disable legacy SOAP services if not used
+      #SIMPLICITE_SYSPARAM_USE_SOAP_SERVICES: "<yes|no>"
       # Add custom additional HTTP headers
-      #SYSPARAM_HTTP_HEADERS: '{ "X-Frame-Options": "SAMEORIGIN", "X-XSS-Protection": "1; mode=block;", "Content-Security-Policy": "...", ...}'
+      #SIMPLICITE_SYSPARAM_HTTP_HEADERS: '{ "X-Frame-Options": "SAMEORIGIN", "X-XSS-Protection": "1; mode=block;", "Content-Security-Policy": "...", ...}'
       # And/or set an IP-based Tomcat-level filtering (set at Tomcat config level)
       #PING_WHITELIST: "127.0.0.1,::1"
       #HEALTH_WHITELIST: "127.0.0.1,::1"
