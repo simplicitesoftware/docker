@@ -14,10 +14,10 @@ LABEL org.label-schema.name="simplicite-vscode" \
 
 USER root
 
-ADD jdk-21 /usr/local/jvm
-ADD ant /usr/local/ant
-ADD maven /usr/local/maven
-ADD node /usr/local/node
+COPY jdk-25/ /usr/local/jvm/
+COPY ant/ /usr/local/ant/
+COPY maven/ /usr/local/maven/
+COPY node/ /usr/local/node/
 
 RUN groupadd -g 2000 simplicite && \
     useradd -N -g 2000 -u 2000 -d /var/simplicite simplicite && \

@@ -17,10 +17,10 @@ LABEL org.label-schema.name="simplicite-server-almalinux10-devel" \
 
 USER root
 
-ADD ant /usr/local/ant
-ADD maven /usr/local/maven
-ADD node /usr/local/node
-ADD jacoco /usr/local/jacoco
+COPY --chmod=a-w ant /usr/local/ant
+COPY --chmod=a-w maven /usr/local/maven
+COPY --chmod=a-w node /usr/local/node
+COPY --chmod=a-w jacoco /usr/local/jacoco
 
 ENV DEV_MODE=true \
     ANT_HOME=/usr/local/ant \
@@ -39,4 +39,4 @@ EXPOSE 8000 8001
 
 USER simplicite
 
-RUN npm install --prefix /home/simplicite typescript@6.0.3 @types/jquery@4.0.1
+RUN npm clean-install --prefix /home/simplicite typescript@6.0.3 @types/jquery@4.0.1 && npm cache clean --force

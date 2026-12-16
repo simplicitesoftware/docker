@@ -8,7 +8,7 @@ ARG simplicite=6.3.y
 # ---------------------------------------------------------------*
 
 ADD https://dlcdn.apache.org/tomcat/tomcat-9/v${tomcat}/bin/apache-tomcat-${tomcat}.tar.gz /tmp/
-ADD simplicite-${simplicite}.war /tmp/
+COPY simplicite-${simplicite}.war /tmp/
 RUN dnf upgrade -y && dnf install -y unzip java-${java}-openjdk && dnf clean all && \
     groupadd -g 2000 simplicite && useradd -N -g 2000 -u 2000 simplicite && \
     tar xfz /tmp/apache-tomcat-${tomcat}.tar.gz -C /home/simplicite/ && rm -f /tmp/apache-tomcat-${tomcat}.tar.gz && \

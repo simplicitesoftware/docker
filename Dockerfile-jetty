@@ -1,7 +1,7 @@
 FROM scratch
 
-ADD jetty /usr/local/jetty
-ADD run-jetty.sh /usr/local/jetty/run
+COPY jetty/ /usr/local/jetty/
+COPY --chmod=+x run-jetty.sh /usr/local/jetty/run
 
 ENV JETTY_ROOT=/usr/local/jetty
 WORKDIR /usr/local/jetty
