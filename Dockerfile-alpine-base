@@ -35,6 +35,9 @@ alias _psql='PGPASSWORD=\$DB_PASSWORD psql -h \$DB_HOST -p \${DB_PORT:-5432} -U 
 
 COPY --chown=simplicite:simplicite --chmod=a-w tomcat/ /usr/local/tomcat/
 COPY --chown=simplicite:simplicite --chmod=a-w,u+x run-tomcat.sh /usr/local/tomcat/run
+RUN cd /usr/local/tomcat && \
+    mkdir -p work/Catalina conf/Catalina temp logs && \
+    chmod -R u+w work conf temp logs
 
 # HTTP, HTTP for SLL, HTTPS, AJP,admin, JMX
 EXPOSE 8080 8443 8444 8009 8005 1098 1099
