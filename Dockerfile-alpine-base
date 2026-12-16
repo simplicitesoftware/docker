@@ -23,7 +23,8 @@ RUN apk update && apk upgrade && \
     ln -s /usr/local/tomcat/logs /var/log/tomcat && \
     ln -s /usr/local/tomcat/webapps/ROOT/WEB-INF/log /var/log/simplicite && \
     mkdir -p /root/.ssh && chmod 700 /root/.ssh && \
-    addgroup -g 2000 simplicite && adduser -D -G simplicite -u 2000 -s /bin/bash simplicite && \
+    addgroup -g 2000 simplicite && adduser -D -G simplicite -u 2000 -s /sbin/nologin simplicite && \
+    mkdir -m 700 /usr/local/tomcat && chown simplicite:simplicite /usr/local/tomcat && \
     mkdir -p ~simplicite/.ssh && chmod 700 ~simplicite/.ssh && chown simplicite:simplicite ~simplicite/.ssh && \
     echo -e "alias rm='rm -i'\n\
 alias cp='cp -i'\n\
@@ -35,9 +36,9 @@ alias _psql='PGPASSWORD=\$DB_PASSWORD psql -h \$DB_HOST -p \${DB_PORT:-5432} -U 
 
 COPY --chown=simplicite:simplicite --chmod=a-w tomcat/ /usr/local/tomcat/
 COPY --chown=simplicite:simplicite --chmod=a-w,u+x run-tomcat.sh /usr/local/tomcat/run
-RUN cd /usr/local/tomcat && chmod -R u+w work conf temp logs webapps
+RUN cd /usr/local/tomcat && chmod -R u+w work/Catalina conf/Catalina temp logs
 
-# HTTP, HTTP for SLL, HTTPS, AJP,admin, JMX
+# HTTP, HTTP for SLL, HTTPS, AJP, admin, JMX
 EXPOSE 8080 8443 8444 8009 8005 1098 1099
 
 WORKDIR /usr/local/tomcat
