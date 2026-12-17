@@ -49,9 +49,10 @@ BRANCH=${3:-master}
 echo "Branch = $BRANCH"
 
 # JVMs (note: only the latest JVM for ALPINE)
-JVMS_ALMALINUX="25 21 17"
+JVMS_ALMALINUX10="25 21"
+JVMS_ALMALINUX9="21 17"
 JVMS_ALPINE="25"
-JVMS_ECLIPSE_TEMURIN="25 21 17"
+JVMS_ECLIPSE_TEMURIN="25"
 
 IMAGE=registry.simplicite.io/server
 
@@ -101,7 +102,8 @@ sed -i 's/<!-- AJP Connector/<Connector/;s/Connector AJP -->/Connector>/' tomcat
 for TAG in $TAGS
 do
 	JVMS=""
-	[ $TAG = "almalinux10" -o $TAG = "almalinux9" ] && JVMS=$JVMS_ALMALINUX
+	[ $TAG = "almalinux9" ] && JVMS=$JVMS_ALMALINUX9
+	[ $TAG = "almalinux10" ] && JVMS=$JVMS_ALMALINUX10
 	[ $TAG = "alpine" ] && JVMS=$JVMS_ALPINE
 	[ $TAG = "eclipse-temurin" ] && JVMS=$JVMS_ECLIPSE_TEMURIN
 
