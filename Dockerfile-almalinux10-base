@@ -26,7 +26,7 @@ RUN dnf upgrade -y && \
     mkdir -p /root/.ssh && chmod 700 /root/.ssh && \
     groupadd -g 2000 simplicite && useradd -N -g 2000 -u 2000 -s /sbin/nologin simplicite && \
     mkdir -p ~simplicite/.ssh && chmod 700 ~simplicite/.ssh && chown simplicite:simplicite ~simplicite/.ssh && \
-    mkdir -m 700 /usr/local/tomcat && chown simplicite:simplicite /usr/local/tomcat && \
+    mkdir -m 550 /usr/local/tomcat && chown simplicite:simplicite /usr/local/tomcat && \
     echo -e "alias dir='ls -alF --color=always'\n\
 alias _mysql='mysql --host=\$DB_HOST --port=\${DB_PORT:-3306} --user=\$DB_USER --password=\$DB_PASSWORD \$DB_NAME'\n\
 alias _psql='PGPASSWORD=\$DB_PASSWORD psql -h \$DB_HOST -p \${DB_PORT:-5432} -U \$DB_USER \$DB_NAME'" > /etc/profile.d/simplicite.sh

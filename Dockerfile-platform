@@ -33,4 +33,4 @@ COPY --chown=simplicite:simplicite --chmod=a-w $template/app /usr/local/tomcat/w
 RUN rm -f jetty-env.xml && \
     if [ "$version" = "6" -o "$version" = "7" ]; then rm -f lib/simplicite-valves-*.jar; fi && \
     cd webapps/ROOT/WEB-INF && \
-    mkdir -m 700 -p git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco
+    mkdir -m 750 -p git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco
