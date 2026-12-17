@@ -6,7 +6,7 @@ exit_with () {
 	exit ${1:-0}
 }
 
-[ "$1" = "" -o "$1" = "--help" ] && exit_with 1 "\nUsage: \e[1m$(basename $0)\e[0m [--delete] [--no-cache] 3.0|3.1|3.2|4.0[-light]|5-<latest|devel|preview>[-light]|6-<latest|devel|preview>[-light]|7-<beta> [<server image tag(s)> [<platform Git tag (only applicable to 5-latest and 5-latest-light>]]\n"
+[ "$1" = "" -o "$1" = "--help" ] && exit_with 1 "\nUsage: \e[1m$(basename $0)\e[0m [--delete] [--no-cache] 3.0|3.1|3.2|4.0[-light]|5-<latest|devel|preview>[-light]|6-<latest|devel|preview>[-light]|7-<beta> [<server image tag(s)> [<platform Git tag (only applicable to <5|6>-latest and <5|6>-latest-light>]]\n"
 
 LOCK=/tmp/$(basename $0 .sh).lck
 if [ -f $LOCK ]
@@ -65,24 +65,12 @@ then
 	BRANCH=release
 	TAGS=${2:-almalinux9-17}
 	PFTAG=$1
-	GITTAG=$3
-	if [ "$GITTAG" != "" ]
-	then
-		PFTAG=$GITTAG-light
-		CHECKOUT=$GITTAG
-	fi
 elif [ "$1" = "4.0-light" ]
 then
 	VERSION=4.0
 	BRANCH=release-light
 	TAGS=${2:-almalinux9-17}
 	PFTAG=$1
-	GITTAG=$3
-	if [ "$GITTAG" != "" ]
-	then
-		PFTAG=$GITTAG-light
-		CHECKOUT=$GITTAG
-	fi
 elif [ "$1" = "5-preview" ]
 then
 	VERSION=5
@@ -133,6 +121,12 @@ then
 	BRANCH=6.3
 	TAGS=${2:-almalinux9-21 almalinux9-21-jre almalinux9-jvmless alpine alpine-jre}
 	PFTAG=$1
+	GITTAG=$3
+	if [ "$GITTAG" != "" ]
+	then
+		PFTAG=$GITTAG
+		CHECKOUT=$GITTAG
+	fi
 	DOCKERFILE=${DOCKERFILE_DEFAULT}-tmp-$$
 	sed 's/^# HEALTHCHECK/HEALTHCHECK/' $DOCKERFILE_DEFAULT > $DOCKERFILE
 elif [ "$1" = "6-latest-light" -o "$1" = "6-light" ]
@@ -141,6 +135,12 @@ then
 	BRANCH=6.3-light
 	TAGS=${2:-almalinux9-21 almalinux9-21-jre almalinux9-jvmless alpine alpine-jre}
 	PFTAG=$1
+	GITTAG=$3
+	if [ "$GITTAG" != "" ]
+	then
+		PFTAG=$GITTAG-light
+		CHECKOUT=$GITTAG
+	fi
 	DOCKERFILE=${DOCKERFILE_DEFAULT}-tmp-$$
 	sed 's/^# HEALTHCHECK/HEALTHCHECK/' $DOCKERFILE_DEFAULT > $DOCKERFILE
 elif [ "$1" = "6.0" -o "$1" = "6.0-light" -o "$1" = "6.1" -o "$1" = "6.1-light" -o "$1" = "6.2" -o "$1" = "6.2-light" ]
