@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 ARG jvm
 ARG date
 

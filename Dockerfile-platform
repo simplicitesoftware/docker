@@ -1,3 +1,4 @@
+# check=skip=InvalidDefaultArgInFrom
 ARG reg=registry.simplicite.io
 ARG tag
 FROM ${reg}/server:${tag}
