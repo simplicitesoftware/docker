@@ -28,9 +28,9 @@ LABEL org.label-schema.name="simplicite-platform-$version" \
 
 # HEALTHCHECK --interval=60s --timeout=3s --start-period=600s --start-interval=30s CMD curl --fail http://localhost:8080/ping || exit 1
 
-COPY --exclude=WEB/INF/db --exclude=WEB/INF/dbdoc --chown=simplicite:simplicite --chmod=a-w,o-rwx $template/app/ /usr/local/tomcat/webapps/ROOT/
-COPY --chown=simplicite:simplicite --chmod=u+w,g-w,o-rwx $template/app/WEB-INF/db/ /usr/local/tomcat/webapps/ROOT/WEB-INF/db/
-COPY --chown=simplicite:simplicite --chmod=u+w,g-w,o-rwx $template/app/WEB-INF/dbdoc/ /usr/local/tomcat/webapps/ROOT/WEB-INF/dbdoc/
+COPY --exclude=WEB-INF/db --exclude=WEB-INF/dbdoc --chown=simplicite:simplicite --chmod=a-w $template/app/ /usr/local/tomcat/webapps/ROOT/
+COPY --chown=simplicite:simplicite --chmod=u+w,go-w $template/app/WEB-INF/db/ /usr/local/tomcat/webapps/ROOT/WEB-INF/db/
+COPY --chown=simplicite:simplicite --chmod=u+w,go-w $template/app/WEB-INF/dbdoc/ /usr/local/tomcat/webapps/ROOT/WEB-INF/dbdoc/
 
 USER root
 
