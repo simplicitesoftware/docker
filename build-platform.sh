@@ -83,14 +83,6 @@ then
 		PFTAG=$GITTAG-light
 		CHECKOUT=$GITTAG
 	fi
-elif [ "$1" = "5-devel" ]
-then
-	VERSION=5
-	# Release branch
-	BRANCH=release
-	TAGS=almalinux9-devel
-	DEVEL=true
-	PFTAG=$1
 elif [ "$1" = "5-preview" ]
 then
 	VERSION=5
@@ -127,15 +119,6 @@ then
 	BRANCH=$1
 	TAGS=${2:-almalinux9-17}
 	PFTAG=$1
-elif [ "$1" = "6-devel" ]
-then
-	VERSION=6
-	BRANCH=6.3
-	TAGS=almalinux9-devel
-	DEVEL=true
-	PFTAG=$1
-	DOCKERFILE=${DOCKERFILE_DEFAULT}-tmp-$$
-	sed 's/^# HEALTHCHECK/HEALTHCHECK/' $DOCKERFILE_DEFAULT > $DOCKERFILE
 elif [ "$1" = "6-preview" ]
 then
 	VERSION=6
