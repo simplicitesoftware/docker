@@ -28,9 +28,7 @@ LABEL org.label-schema.name="simplicite-platform-$version" \
 
 # HEALTHCHECK --interval=60s --timeout=3s --start-period=600s --start-interval=30s CMD curl --fail http://localhost:8080/ping || exit 1
 
-COPY --chown=simplicite:simplicite --chmod=a-w $template/app /usr/local/tomcat/webapps/ROOT
+COPY --chown=simplicite:simplicite --chmod=a-w $template/app/ /usr/local/tomcat/webapps/ROOT/
 
-RUN rm -f jetty-env.xml && \
-    if [ "$version" = "6" -o "$version" = "7" ]; then rm -f lib/simplicite-valves-*.jar; fi && \
-    cd webapps/ROOT/WEB-INF && \
-    mkdir -m 750 -p git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco
+RUN cd webapps/ROOT/WEB-INF && \
+    chmod u+w . && mkdir -m 750 -p git src bin build cache jar log maven recyclebin tmp dbdoc/content/jacoco && chmod -w .
